@@ -930,7 +930,7 @@ func (cli *Client) sendDM(
 }
 
 func getTypeFromMessage(msg *waE2E.Message) string {
-	msg = events.UnwrapMessage(msg)
+	msg = unwrapMessageDeep(msg)
 	switch {
 	case msg.ReactionMessage != nil, msg.EncReactionMessage != nil:
 		return "reaction"
@@ -948,7 +948,7 @@ func getTypeFromMessage(msg *waE2E.Message) string {
 }
 
 func getMediaTypeFromMessage(msg *waE2E.Message) string {
-	msg = events.UnwrapMessage(msg)
+	msg = unwrapMessageDeep(msg)
 	switch {
 	case msg.ExtendedTextMessage != nil && msg.ExtendedTextMessage.Title != nil:
 		return "url"
@@ -992,7 +992,7 @@ func getMediaTypeFromMessage(msg *waE2E.Message) string {
 }
 
 func getButtonTypeFromMessage(msg *waE2E.Message) string {
-	msg = events.UnwrapMessage(msg)
+	msg = unwrapButtonMessage(msg)
 	switch {
 	case msg.ButtonsMessage != nil:
 		return "buttons"
@@ -1004,7 +1004,7 @@ func getButtonTypeFromMessage(msg *waE2E.Message) string {
 }
 
 func getButtonAttributes(msg *waE2E.Message) waBinary.Attrs {
-	msg = events.UnwrapMessage(msg)
+	msg = unwrapButtonMessage(msg)
 	switch {
 	case msg.TemplateMessage != nil:
 		return waBinary.Attrs{}
