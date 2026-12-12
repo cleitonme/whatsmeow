@@ -332,6 +332,7 @@ type Message struct {
 	IsLottieSticker       bool // True if the message was unwrapped from a LottieStickerMessage
 	IsAudioSticker        bool // True if the message was unwrapped from an AudioStickerMessage
 	IsGroupMentioned      bool // True if the message was unwrapped from a GroupMentionedMessage
+	IsGroupStatus         bool // True if the message was unwrapped from a GroupStatusMessage or GroupStatusMessageV2
 	IsBotForwarded        bool // True if the message was unwrapped from a BotForwardedMessage
 	IsBotInvoke           bool // True if the message was unwrapped from a BotInvokeMessage
 	IsEdit                bool // True if the message was unwrapped from an EditedMessage
@@ -426,6 +427,14 @@ func (evt *Message) UnwrapRaw() *Message {
 	if evt.Message.GetGroupMentionedMessage().GetMessage() != nil {
 		evt.Message = evt.Message.GetGroupMentionedMessage().GetMessage()
 		evt.IsGroupMentioned = true
+	}
+	if evt.Message.GetGroupStatusMessageV2().GetMessage() != nil {
+		evt.Message = evt.Message.GetGroupStatusMessageV2().GetMessage()
+		evt.IsGroupStatus = true
+	}
+	if evt.Message.GetGroupStatusMessage().GetMessage() != nil {
+		evt.Message = evt.Message.GetGroupStatusMessage().GetMessage()
+		evt.IsGroupStatus = true
 	}
 	if evt.Message.GetAudioStickerMessage().GetMessage() != nil {
 		evt.Message = evt.Message.GetAudioStickerMessage().GetMessage()
